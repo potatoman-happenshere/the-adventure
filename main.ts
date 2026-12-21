@@ -130,29 +130,29 @@ function cargarmundo () {
             tiles.setCurrentTilemap(tilemap`nivel1`)
             game.splash("level:", level)
         } else if (level == 2) {
-            tiles.setCurrentTilemap(tilemap`nivel0`)
+            tiles.setCurrentTilemap(tilemap`nivel2`)
             game.splash("level:", level)
             tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 5))
         } else if (level == 3) {
-            tiles.setCurrentTilemap(tilemap`nivel5`)
+            tiles.setCurrentTilemap(tilemap`nivel3`)
             game.splash("level:", level)
             tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 1))
         } else if (level == 4) {
             game.splash("level:", level)
-            tiles.setCurrentTilemap(tilemap`nivel4 modo1`)
+            tiles.setCurrentTilemap(tilemap`nivel4`)
             huecos = randint(1, 4)
             if (huecos == 1) {
-                tiles.setTileAt(tiles.getTileLocation(132, 11), assets.tile`miMosaico1`)
+                tiles.setTileAt(tiles.getTileLocation(132, 11), assets.tile`transparency16`)
             } else if (huecos == 2) {
-                tiles.setTileAt(tiles.getTileLocation(137, 11), assets.tile`miMosaico1`)
+                tiles.setTileAt(tiles.getTileLocation(137, 11), assets.tile`transparency16`)
             } else if (huecos == 3) {
-                tiles.setTileAt(tiles.getTileLocation(142, 11), assets.tile`miMosaico1`)
+                tiles.setTileAt(tiles.getTileLocation(142, 11), assets.tile`transparency16`)
             } else if (huecos == 4) {
-                tiles.setTileAt(tiles.getTileLocation(148, 11), assets.tile`miMosaico1`)
+                tiles.setTileAt(tiles.getTileLocation(148, 11), assets.tile`transparency16`)
             }
         } else if (level == 5) {
             game.splash("level:", level)
-            tiles.setCurrentTilemap(tilemap`nivel10`)
+            tiles.setCurrentTilemap(tilemap`nivel7`)
         }
     } else if (mundo == 2) {
         if (level == 1) {
@@ -288,26 +288,8 @@ function cargarmundo () {
     	
     }
 }
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico16`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(19, 5))
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico25`, function (sprite, location) {
-    tiles.placeOnRandomTile(mySprite, assets.tile`miMosaico26`)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico1`, function (sprite, location) {
-    game.splash("pasaste el nivel")
-    level = level + 1
-    cargarmundo()
-    tiles.placeOnRandomTile(mySprite, assets.tile`miMosaico2`)
-})
 controller.combos.attachCombo("a,b,a,a,b,a,b,b", function () {
     mySprite.vy = -300
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`hazardLava1`, function (sprite, location) {
-    game.gameOver(false)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico13`, function (sprite, location) {
-    tiles.placeOnRandomTile(mySprite, assets.tile`miMosaico14`)
 })
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (mundo == 1) {
@@ -335,39 +317,12 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
     	
     }
 })
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico23`, function (sprite, location) {
-    tiles.placeOnRandomTile(mySprite, assets.tile`miMosaico24`)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico10`, function (sprite, location) {
-    tiles.placeOnRandomTile(mySprite, assets.tile`miMosaico11`)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico18`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(25, 5))
-})
 scene.onHitWall(SpriteKind.Enemy, function (sprite, location) {
     sprite.startEffect(effects.fire)
     sprites.destroy(sprite)
 })
-scene.onOverlapTile(SpriteKind.Player, sprites.jewels.jewel2, function (sprite, location) {
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite, location) {
     game.gameOver(false)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico0`, function (sprite, location) {
-    level = 1
-    mundo = 2
-    cargarmundo()
-    tiles.placeOnRandomTile(mySprite, assets.tile`miMosaico0`)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico21`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(36, 5))
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico12`, function (sprite, location) {
-    mySprite.vy = -150
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico5`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(89, 2))
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`miMosaico27`, function (sprite, location) {
-    tiles.placeOnRandomTile(mySprite, assets.tile`miMosaico6`)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
     game.gameOver(false)
@@ -404,7 +359,7 @@ controller.moveSprite(mySprite, 100, 0)
 mySprite.ay = 300
 scene.cameraFollowSprite(mySprite)
 cargarmundo()
-tiles.placeOnRandomTile(mySprite, assets.tile`miMosaico2`)
+tiles.placeOnRandomTile(mySprite, assets.tile`transparency16`)
 forever(function () {
     if (mundo == 2) {
         asteroide = sprites.create(img`
